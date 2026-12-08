@@ -13,5 +13,4 @@ public class TwoDimensionalArray {
         System.out.println(data[2][2]);
         //System.out.println(data[1].length);
     }
-
 }
