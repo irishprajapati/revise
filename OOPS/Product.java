@@ -12,26 +12,26 @@ public class Product {
     private static double taxRate = 0.13;
 
     //arguement constructor
-    public Product(int id, String name, double price) {
-        this.id = id;
+    public Product(String name, double price) {
+        this.id = nextId;
+        nextId++; //assign matters here
         this.name = name;
         this.price = price;
-        nextId++;
     }
 
     //no-args constructor
     public Product() {
-        this.name = "Unknown";
-        this.price = 0;
+        this("Unknown", 0);
+
     }
 
     public double getPriceWithTax() {
-        double finalPrice = price + price * taxRate;
-        return finalPrice;
+        return price + (price * taxRate / 100);
     }
 
-    public String display() {
-        return "Id: " + id + "Product Name: " + name + "Price without tax: " + price + "Price including tax: " + getPriceWithTax();
+    public void display() {
+        System.out.println("Id: " + id + " | Name: " + name
+                + " | Price: " + price + " | With tax: " + getPriceWithTax());
     }
 
     public static void changeTaxRate(double newRate) {
