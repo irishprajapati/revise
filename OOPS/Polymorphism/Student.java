@@ -13,5 +13,4 @@ public class Student extends Person {
     public void introduce() {
         System.out.println("Hi, I am " + getName() + ", studying " + course);
     }
-
 }

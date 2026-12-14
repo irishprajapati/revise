@@ -9,7 +9,7 @@ public class Student extends Person {
     private int rollNo;
 
     public Student(String name, int age, String course) {
-        // super(name, age);
+        super(name, age);
         this.rollNo = nextRollno;
         nextRollno++;
         this.course = course;
