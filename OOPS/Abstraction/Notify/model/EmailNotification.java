@@ -20,7 +20,6 @@ public class EmailNotification extends Notification {
     @Override
     protected String deliver(String content) {
         return "EMAIL to " + getRecipient() + " -> " + content;
-
     }
 
 }
