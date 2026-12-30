@@ -19,8 +19,17 @@ public class Checkout {
     }
 
     static int total(Payment p, int amount) {
-        // TODO: use instanceof
-        return 0;
+        if (p instanceof Esewa e) {
+            e.sendOtp();
+            return amount;                     // no fee
+        }
+        if (p instanceof Card) {
+            return amount + amount * 2 / 100;  // fixes 1 and 2: returns, and charges 2%
+        }
+        if (p instanceof Cod) {
+            return amount + 50;                // flat fee
+        }
+        throw new IllegalArgumentException("Unknown payment"); // fix 3
     }
 
     void main() {
@@ -29,5 +38,4 @@ public class Checkout {
         System.out.println(total(new Cod(), 1000));   // 1050
         System.out.println(total(new Payment(), 1000)); // error
     }
-
 }
