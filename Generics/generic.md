@@ -36,3 +36,13 @@ run time = when the run fail because of the error in the code
 
 //start of generics
 when we need different data types we should be making different class
+we can make the class generic too
+class Data<T>{
+T value;
+
+}
+//bounds in generics
+upper bound
+class Data<T extends Number>{
+
+}
