@@ -46,3 +46,5 @@ upper bound
 class Data<T extends Number>{
 
 }
+
+when should we use <T> and <?> wildcards in generics

@@ -1,9 +1,24 @@
 package Generics.wildcards;
+import java.util.ArrayList;
+import java.util.List;
 
 public class system {
 
     void main() {
+        List<Vehicle> vehicles = new ArrayList<>();
+        List<Car> cars = new ArrayList<>();
+        List<Bike> bikes = new ArrayList<>();
+        inspectVechiles();
+        inspectVechiles(new cars());
 
+        
+
+    }
+    static void inspectVechiles(List<? extends Vehicle> values){
+        for(Vehicle vehicle: values){
+            vehicle.start();
+
+        }
     }
 
 }
